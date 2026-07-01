@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell" aria-labelledby="app-title">
+    <section class="todo-card">
+      <header class="app-header">
+        <p class="eyebrow">Daily Tasks</p>
+        <h1 id="app-title"><span aria-hidden="true">📝</span> 我的待办清单</h1>
+        <p class="subtitle">记录今天要完成的事情，完成后轻轻勾掉。</p>
+      </header>
+
+      <form class="todo-form" id="todo-form">
+        <label class="sr-only" for="todo-input">任务内容</label>
+        <input
+          id="todo-input"
+          class="todo-input"
+          type="text"
+          placeholder="今天要做什么？"
+          autocomplete="off"
+          maxlength="80"
+        >
+        <label class="sr-only" for="priority-select">优先级</label>
+        <select id="priority-select" class="priority-select" aria-label="选择优先级">
+          <option value="high">高优先级</option>
+          <option value="medium" selected>中优先级</option>
+          <option value="low">低优先级</option>
+        </select>
+        <button class="add-button" type="submit">➕ 添加任务</button>
+      </form>
+
+      <div class="todo-toolbar">
+        <div class="stats" aria-live="polite">
+          <span>未完成 <strong id="active-count">0</strong></span>
+          <span>已完成 <strong id="completed-count">0</strong></span>
+        </div>
+        <div class="toolbar-actions">
+          <button class="clear-button" id="clear-completed" type="button">清空已完成</button>
+          <button class="clear-button danger-outline" id="clear-all" type="button">全部清空</button>
+        </div>
+      </div>
+
+      <ul class="todo-list" id="todo-list" aria-label="待办列表"></ul>
+
+      <div class="empty-state" id="empty-state">
+        <strong>清单现在很轻松</strong>
+        <span>写下第一件想完成的小事，今天就从这里开始。</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
